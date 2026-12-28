@@ -58,6 +58,22 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - assets/fonts/bricolagegrotesque/OFL.txt
+    - assets/fonts/splinesans/OFL.txt
+    - assets/fonts/fragmentmono/OFL.txt
+
+  fonts:
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: assets/fonts/bricolagegrotesque/BricolageGrotesque.ttf
+    - family: Spline Sans
+      fonts:
+        - asset: assets/fonts/splinesans/SplineSans.ttf
+    - family: Fragment Mono
+      fonts:
+        - asset: assets/fonts/fragmentmono/FragmentMono.ttf
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

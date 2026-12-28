@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeep OS — Bus Ticketing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43066ff09f733018===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#286199',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F5082',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF1FF',
+        'on-primary-tint': '#003259',
+        'secondary': '#9A4601',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE5',
+        'on-secondary-container': '#532200',
+        'accent': '#DA7635',
+        'on-accent': '#181C20',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4D1F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FFFFFF',
+        'on-background': '#181C20',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F7F9',
+        'surface-container': '#EEF0F4',
+        'surface-container-high': '#E6E8ED',
+        'on-surface': '#181C20',
+        'on-surface-variant': '#434750',
+        'outline': '#6A6F78',
+        'outline-variant': '#D0D4DC',
+        'inverse-surface': '#2D3135',
+        'inverse-on-surface': '#EEF1F6',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Spline Sans"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-surface">
+
+    <!-- Top App Bar with Operator Shift Status Pill -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-12 flex items-center justify-between gap-2 border-b border-outline-variant bg-surface-container-lowest">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">Jeep OS</span>
+          <span class="font-body text-label-sm text-on-surface-variant">OP-8421 · Printer Ready</span>
+        </div>
+      </div>
+
+      <!-- Shift Drawer Total Pill & Printer Settings Link -->
+      <div class="flex items-center gap-2">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-body text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Shift</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">₱1,486.00</span>
+        </span>
+        <a href="../settings/PrinterSettings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Printer settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Ticketing Content -->
+    <main class="px-page-margin py-gutter-md flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Page Heading -->
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface">Issue bus ticket</h1>
+        <span id="rate-pill" class="font-mono text-mono-sm text-primary tabular-nums">₱2.40 / km</span>
+      </div>
+
+      <!-- HERO CARD: Route, Pickup & Destination Picker + Live KM Fare -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-surface-container-lowest border-[1.5px] border-primary flex flex-col gap-gutter-md">
+        <!-- Stop Pickers with Route Connector -->
+        <div class="relative flex items-stretch gap-gutter-12">
+          <!-- Vertical Transit Line Connector -->
+          <div class="flex flex-col items-center py-3 shrink-0" aria-hidden="true">
+            <span class="w-3 h-3 rounded-full bg-primary border-2 border-primary"></span>
+            <div class="w-0.5 flex-1 border-l-2 border-dashed border-outline-variant my-1"></div>
+            <span class="w-3 h-3 rounded-full bg-accent border-2 border-accent"></span>
+          </div>
+
+          <!-- Pickup & Destination Inputs -->
+          <div class="flex-1 flex flex-col gap-gutter-12 min-w-0">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-on-surface-variant">Boarding stop</span>
+              <select id="pickup-select" class="w-full px-3 py-2.5 rounded-sm bg-surface-container-low border-[1.5px] border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="0" selected>0.0 km - Union Station Plaza</option>
+                <option value="2.2">2.2 km - Central Market</option>
+                <option value="4.8">4.8 km - Civic Center West</option>
+                <option value="6.4">6.4 km - Waterfront Terminal</option>
+                <option value="9.1">9.1 km - Tech Park North</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-on-surface-variant">Destination stop</span>
+              <select id="dest-select" class="w-full px-3 py-2.5 rounded-sm bg-surface-container-low border-[1.5px] border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="0">0.0 km - Union Station Plaza</option>
+                <option value="2.2">2.2 km - Central Market</option>
+                <option value="4.8">4.8 km - Civic Center West</option>
+                <option value="6.4" selected>6.4 km - Waterfront Terminal</option>
+                <option value="9.1">9.1 km - Tech Park North</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live KM Distance & Fare Breakdown Strip -->
+        <div class="p-gutter-12 rounded-sm bg-primary-tint border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-mono text-mono-sm border border-outline-variant tabular-nums">
+                <span id="route-code" data-design-text-token="mono-sm">M42</span>
+              </span>
+              <span id="route-eta" class="font-body text-label-md text-on-primary-tint">Regular fare</span>
+            </div>
+            <span id="fare-formula" class="font-body text-label-sm text-on-surface-variant">Base ₱14.00 (4 km) + 2.4 km × ₱2.40</span>
+          </div>
+
+          <div class="flex flex-col items-end shrink-0">
+            <span id="fare-readout" class="font-mono text-mono-lg text-primary tabular-nums font-semibold">₱19.76</span>
+            <span id="km-readout" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6.4 km</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Passenger Discount Selector -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-on-surface-variant">Passenger discount</span>
+          <span id="discount-badge" class="font-body text-label-md text-primary">Regular</span>
+        </div>
+        <div class="grid grid-cols-6 gap-gutter-sm" role="radiogroup" aria-label="Passenger discount type">
+          <button type="button" data-discount-rate="0" data-discount-label="Regular" aria-checked="true" role="radio" class="discount-btn col-span-2 py-2.5 px-2 rounded-md bg-primary-tint border-[1.5px] border-primary text-center flex items-center justify-center transition-colors duration-state-change">
+            <span class="font-body text-label-md text-on-primary-tint">Regular</span>
+          </button>
+
+          <button type="button" data-discount-rate="0.20" data-discount-label="Student" aria-checked="false" role="radio" class="discount-btn col-span-2 py-2.5 px-2 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary text-center flex items-center justify-center transition-colors duration-state-change">
+            <span class="font-body text-label-md text-on-surface">Student</span>
+          </button>
+
+          <button type="button" data-discount-rate="0.20" data-discount-label="PWD" aria-checked="false" role="radio" class="discount-btn col-span-2 py-2.5 px-2 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary text-center flex items-center justify-center transition-colors duration-state-change">
+            <span class="font-body text-label-md text-on-surface">PWD</span>
+          </button>
+
+          <button type="button" data-discount-rate="0.20" data-discount-label="Senior" aria-checked="false" role="radio" class="discount-btn col-span-3 py-2.5 px-2 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary text-center flex items-center justify-center transition-colors duration-state-change">
+            <span class="font-body text-label-md text-on-surface">Senior</span>
+          </button>
+
+          <button type="button" data-discount-rate="0.10" data-discount-label="Special Rate" aria-checked="false" role="radio" class="discount-btn col-span-3 py-2.5 px-2 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary text-center flex items-center justify-center transition-colors duration-state-change">
+            <span class="font-body text-label-md text-on-surface">Special Rate</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick Issue from Recent Issued Tickets -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-body text-title-md text-on-surface">Quick issue</h2>
+          <span class="font-body text-label-sm text-on-surface-variant">Tap recent to fill</span>
+        </div>
+
+        <div id="history-list" class="flex flex-col gap-gutter-sm">
+          <div role="button" tabindex="0" data-from="2.2" data-to="9.1" data-discount="Student" class="history-quick-card p-gutter-12 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer flex items-center justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Central Market → Tech Park North</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">#88411 · 6.9 km · Student</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">₱16.77</span>
+              <span class="font-body text-label-sm text-on-surface-variant tabular-nums">11:48 AM</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-from="0" data-to="4.8" data-discount="Regular" class="history-quick-card p-gutter-12 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer flex items-center justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Union Station → Civic Center West</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">#88410 · 4.8 km · Regular</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">₱15.92</span>
+              <span class="font-body text-label-sm text-on-surface-variant tabular-nums">11:42 AM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Issue Bar -->
+    <footer class="px-page-margin py-gutter-md bg-surface-container-lowest border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button id="buy-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg border border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+        <span id="buy-btn-label" data-design-text-token="label-lg">Print &amp; issue · ₱19.76</span>
+      </button>
+    </footer>
+
+    <!-- Issued Ticket Confirmation Modal (hidden by default) -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 bg-inverse-surface/60 flex items-end justify-center p-gutter-md" hidden>
+      <div class="w-full max-w-md p-gutter-lg rounded-md bg-surface-container-lowest border-[1.5px] border-primary flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <h2 class="font-headline text-headline-md text-on-surface">Ticket Printed</h2>
+          </div>
+          <button id="close-modal" type="button" aria-label="Close ticket" class="w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <span id="modal-route" class="font-body text-label-lg text-on-surface">Union Station → Waterfront</span>
+            <span id="modal-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6.4 km · Cash ₱19.76</span>
+          </div>
+          <span class="material-symbols-outlined text-[48px] text-primary" aria-hidden="true">print</span>
+        </div>
+        <p class="font-body text-label-sm text-on-surface-variant text-center">
+          Sent receipt #88412 to portable thermal printer · Hand ticket stub to passenger.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var ROUTES = {
+        M42: {
+          code: 'M42',
+          base: 14.00,
+          baseKm: 4,
+          rate: 2.40,
+          stops: [
+            { km: '0', label: '0.0 km - Union Station Plaza' },
+            { km: '2.2', label: '2.2 km - Central Market' },
+            { km: '4.8', label: '4.8 km - Civic Center West' },
+            { km: '6.4', label: '6.4 km - Waterfront Terminal' },
+            { km: '9.1', label: '9.1 km - Tech Park North' }
+          ],
+          defaultFrom: '0',
+          defaultTo: '6.4'
+        },
+        M18: {
+          code: 'M18',
+          base: 15.00,
+          baseKm: 4,
+          rate: 2.65,
+          stops: [
+            { km: '0', label: '0.0 km - Araneta Cubao Terminal' },
+            { km: '2.5', label: '2.5 km - Aurora Blvd / Gilmore' },
+            { km: '5.1', label: '5.1 km - España / Morayta' },
+            { km: '7.4', label: '7.4 km - Quiapo Church' },
+            { km: '9.6', label: '9.6 km - Divisoria Plaza' }
+          ],
+          defaultFrom: '0',
+          defaultTo: '5.1'
+        },
+        E05: {
+          code: 'E05',
+          base: 15.00,
+          baseKm: 4,
+          rate: 3.00,
+          stops: [
+            { km: '0', label: '0.0 km - Monumento Carousel' },
+            { km: '3.8', label: '3.8 km - North Avenue EDSA' },
+            { km: '7.2', label: '7.2 km - Ortigas Station' },
+            { km: '10.5', label: '10.5 km - Ayala One Terminal' },
+            { km: '14.2', label: '14.2 km - PITX South Hub' }
+          ],
+          defaultFrom: '0',
+          defaultTo: '7.2'
+        }
+      };
+
+      var ratePill = document.getElementById('rate-pill');
+      var routeCodeEl = document.getElementById('route-code');
+      var pickup = document.getElementById('pickup-select');
+      var dest = document.getElementById('dest-select');
+      var kmReadout = document.getElementById('km-readout');
+      var fareReadout = document.getElementById('fare-readout');
+      var fareFormula = document.getElementById('fare-formula');
+      var routeEta = document.getElementById('route-eta');
+      var buyLabel = document.getElementById('buy-btn-label');
+      var discountBadge = document.getElementById('discount-badge');
+      var discountBtns = document.querySelectorAll('.discount-btn');
+      var historyList = document.getElementById('history-list');
+      var buyBtn = document.getElementById('buy-btn');
+      var modal = document.getElementById('ticket-modal');
+      var closeModal = document.getElementById('close-modal');
+      var modalRoute = document.getElementById('modal-route');
+      var modalMeta = document.getElementById('modal-meta');
+      var activeRoute = ROUTES.M42;
+      var discountRate = 0;
+      var discountLabel = 'Regular';
+      var nextReceipt = 88412;
+
+      function populateStops(selectEl, stops, selectedVal) {
+        selectEl.innerHTML = '';
+        stops.forEach(function (s) {
+          var opt = document.createElement('option');
+          opt.value = s.km;
+          opt.textContent = s.label;
+          if (s.km === selectedVal) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function applyRoute(routeKey, keepStops) {
+        activeRoute = ROUTES[routeKey] || ROUTES.M42;
+        routeCodeEl.textContent = activeRoute.code;
+        ratePill.textContent = '₱' + activeRoute.rate.toFixed(2) + ' / km';
+        if (!keepStops) {
+          populateStops(pickup, activeRoute.stops, activeRoute.defaultFrom);
+          populateStops(dest, activeRoute.stops, activeRoute.defaultTo);
+        }
+        updateFare();
+      }
+
+      function calcFare(distKm) {
+        var extraKm = Math.max(0, distKm - activeRoute.baseKm);
+        return (activeRoute.base + extraKm * activeRoute.rate) * (1 - discountRate);
+      }
+
+      function updateFare() {
+        var fromKm = parseFloat(pickup.value);
+        var toKm = parseFloat(dest.value);
+        var dist = Math.max(1.0, Math.abs(toKm - fromKm));
+        var extraKm = Math.max(0, dist - activeRoute.baseKm);
+        var finalFare = calcFare(dist);
+
+        kmReadout.textContent = dist.toFixed(1) + ' km';
+        fareReadout.textContent = '₱' + finalFare.toFixed(2);
+        buyLabel.textContent = 'Print & issue · ₱' + finalFare.toFixed(2);
+        routeEta.textContent = discountLabel + ' fare';
+        var baseText = extraKm > 0
+          ? 'Base ₱' + activeRoute.base.toFixed(2) + ' (' + activeRoute.baseKm + ' km) + ' + extraKm.toFixed(1) + ' km × ₱' + activeRoute.rate.toFixed(2)
+          : 'Base ₱' + activeRoute.base.toFixed(2) + ' (first ' + activeRoute.baseKm + ' km)';
+        if (discountRate > 0) {
+          fareFormula.textContent = baseText + ' · ' + discountLabel;
+          discountBadge.textContent = discountLabel;
+        } else {
+          fareFormula.textContent = baseText;
+          discountBadge.textContent = 'Regular';
+        }
+      }
+
+      function setDiscountByLabel(label) {
+        discountBtns.forEach(function (btn) {
+          if (btn.getAttribute('data-discount-label') === label) {
+            btn.click();
+          }
+        });
+      }
+
+      discountBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          discountRate = parseFloat(btn.getAttribute('data-discount-rate'));
+          discountLabel = btn.getAttribute('data-discount-label');
+          discountBtns.forEach(function (other) {
+            var isSelected = other === btn;
+            var lbl = other.getAttribute('data-discount-label');
+            var spanClass = (lbl === 'Senior' || lbl === 'Special Rate') ? 'col-span-3' : 'col-span-2';
+            other.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            other.className = isSelected
+              ? 'discount-btn ' + spanClass + ' py-2.5 px-2 rounded-md bg-primary-tint border-[1.5px] border-primary text-center flex items-center justify-center transition-colors duration-state-change'
+              : 'discount-btn ' + spanClass + ' py-2.5 px-2 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary text-center flex items-center justify-center transition-colors duration-state-change';
+            var labelSpan = other.querySelector('span');
+            if (labelSpan) {
+              labelSpan.className = isSelected
+                ? 'font-body text-label-md text-on-primary-tint'
+                : 'font-body text-label-md text-on-surface';
+            }
+          });
+          updateFare();
+        });
+      });
+
+      pickup.addEventListener('change', updateFare);
+      dest.addEventListener('change', updateFare);
+
+      historyList.addEventListener('click', function (e) {
+        var card = e.target.closest('.history-quick-card');
+        if (!card) return;
+        var cardRoute = card.getAttribute('data-route');
+        if (cardRoute && ROUTES[cardRoute] && activeRoute.code !== cardRoute) {
+          applyRoute(cardRoute, false);
+        }
+        pickup.value = card.getAttribute('data-from');
+        dest.value = card.getAttribute('data-to');
+        var disc = card.getAttribute('data-discount') || 'Regular';
+        setDiscountByLabel(disc);
+      });
+
+      buyBtn.addEventListener('click', function () {
+        var fromText = pickup.options[pickup.selectedIndex].text.split(' - ').slice(1).join(' - ');
+        var toText = dest.options[dest.selectedIndex].text.split(' - ').slice(1).join(' - ');
+        var routeLabel = fromText + ' → ' + toText;
+        var discTag = discountRate > 0 ? ' · ' + discountLabel : '';
+        modalRoute.textContent = routeLabel;
+        modalMeta.textContent = activeRoute.code + ' · ' + kmReadout.textContent + discTag + ' · ' + fareReadout.textContent;
+        modal.hidden = false;
+
+        var entry = document.createElement('div');
+        entry.setAttribute('role', 'button');
+        entry.setAttribute('tabindex', '0');
+        entry.setAttribute('data-route', activeRoute.code);
+        entry.setAttribute('data-from', pickup.value);
+        entry.setAttribute('data-to', dest.value);
+        entry.setAttribute('data-discount', discountLabel);
+        entry.className = 'history-quick-card p-gutter-12 rounded-md bg-surface-container-lowest border-[1.5px] border-outline-variant hover:border-primary hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer flex items-center justify-between gap-2';
+        var discText = discountLabel;
+        entry.innerHTML =
+          '<div class="flex flex-col gap-0.5 min-w-0">' +
+          '<span class="font-body text-label-lg text-on-surface">' + routeLabel + '</span>' +
+          '<span class="font-body text-label-sm text-on-surface-variant">#' + nextReceipt + ' · ' + activeRoute.code + ' · ' + kmReadout.textContent + ' · ' + discText + '</span>' +
+          '</div>' +
+          '<div class="flex flex-col items-end shrink-0">' +
+          '<span class="font-mono text-mono-md text-primary tabular-nums">' + fareReadout.textContent + '</span>' +
+          '<span class="font-body text-label-sm text-on-surface-variant tabular-nums">Just now</span>' +
+          '</div>';
+        historyList.insertBefore(entry, historyList.firstChild);
+        nextReceipt += 1;
+      });
+
+      closeModal.addEventListener('click', function () {
+        modal.hidden = true;
+      });
+
+      updateFare();
+    })();
+  </script>
+
+
+</body></html>

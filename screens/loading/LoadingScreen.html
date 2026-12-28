@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeep OS — Loading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="43066ff09f733018===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#286199',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F5082',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF1FF',
+        'on-primary-tint': '#003259',
+        'secondary': '#9A4601',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE5',
+        'on-secondary-container': '#532200',
+        'accent': '#DA7635',
+        'on-accent': '#181C20',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4D1F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FFFFFF',
+        'on-background': '#181C20',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F7F9',
+        'surface-container': '#EEF0F4',
+        'surface-container-high': '#E6E8ED',
+        'on-surface': '#181C20',
+        'on-surface-variant': '#434750',
+        'outline': '#6A6F78',
+        'outline-variant': '#D0D4DC',
+        'inverse-surface': '#2D3135',
+        'inverse-on-surface': '#EEF1F6',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Spline Sans"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between bg-surface">
+
+    <!-- Top Agency Tag -->
+    
+
+    <!-- Center Brand Mark & Route Signage Graphic -->
+    <section class="flex flex-col items-center text-center gap-gutter-lg my-auto py-gutter-xl">
+      <div class="w-20 h-20 rounded-md bg-primary border-[1.5px] border-primary flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined text-[42px]" aria-hidden="true">directions_bus</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm max-w-xs">
+        <h1 class="font-headline text-display-lg-mobile text-on-surface tracking-tight text-balance">Jeep OS</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Mobile POS ticketing for conductors with portable thermal printer support.
+        </p>
+      </div>
+
+      <!-- Minimal Route Telemetry Line -->
+      
+    </section>
+
+    <!-- Bottom Spinner Loading Indicator -->
+    <footer class="flex flex-col items-center gap-gutter-md pb-gutter-sm">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <!-- COMPONENT: loading-circular-2 -->
+        <div role="progressbar" data-component-id="loading-circular-2" data-component-type="loading" data-component-variant="circular" aria-label="Loading" class="w-7 h-7 rounded-full border-[2.5px] border-outline-variant border-t-primary animate-spin"></div>
+        <span id="load-status" aria-live="polite" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant text-center">Connecting portable thermal printer...</span>
+      </div>
+
+      <p class="font-body text-label-sm text-on-surface-variant text-center">
+        Conductor Mobile POS · Portable Thermal Printer
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var steps = [
+        'Connecting portable thermal printer...',
+        'Loading KM fare matrix...',
+        'Printer ready for shift'
+      ];
+      var idx = 0;
+      var status = document.getElementById('load-status');
+      setInterval(function () {
+        idx = (idx + 1) % steps.length;
+        if (status) {
+          status.textContent = steps[idx];
+        }
+      }, 2200);
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
